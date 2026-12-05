@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -55,7 +56,7 @@ export default function SiteHeader() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="container header-inner">
         <Link href="/#home" className="brand" aria-label="Domingo Ancog, home">
-          <span className="brand-dot" aria-hidden="true" />
+          <Image src="/icon.svg" alt="" width={28} height={28} className="brand-logo" />
           <span>
             Domingo<span className="brand-period">.</span>
           </span>

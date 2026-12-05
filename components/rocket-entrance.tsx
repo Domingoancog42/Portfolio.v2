@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
+import { createContext, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
-export default function RocketEntrance() {
+export const RocketEntranceFinished = createContext(true);
+
+export default function RocketEntrance({ children }: { children: ReactNode }) {
   const [finished, setFinished] = useState(false);
 
   useEffect(() => {
@@ -31,17 +33,24 @@ export default function RocketEntrance() {
     };
   }, [finished]);
 
-  if (finished) return null;
+  return (
+    <RocketEntranceFinished.Provider value={finished}>
+      {children}
+      {!finished && <LaunchAnimation onFinish={() => setFinished(true)} />}
+    </RocketEntranceFinished.Provider>
+  );
+}
 
+function LaunchAnimation({ onFinish }: { onFinish: () => void }) {
   return (
     <div
       className="rocket-entrance"
       onAnimationEnd={(event) => {
-        if (event.target === event.currentTarget) setFinished(true);
+        if (event.target === event.currentTarget) onFinish();
       }}
     >
       <div className="rocket-scene" aria-hidden="true">
-        {Array.from({ length: 36 }, (_, index) => (
+        {Array.from({ length: 18 }, (_, index) => (
           <span
             key={index}
             className="rocket-streak"
@@ -55,7 +64,7 @@ export default function RocketEntrance() {
             }
           />
         ))}
-        {[8, 24, 74, 91, 15, 83, 31, 66].map((x, index) => (
+        {[8, 24, 74, 91].map((x, index) => (
           <span
             key={x}
             className="rocket-asteroid"
@@ -70,6 +79,10 @@ export default function RocketEntrance() {
             }
           />
         ))}
+        <div className="rocket-black-hole">
+          <div className="rocket-accretion-disk" />
+          <div className="rocket-event-horizon" />
+        </div>
         <div className="rocket-vehicle">
           <div className="rocket-exhaust" />
           <svg className="rocket-icon" viewBox="0 0 100 140" fill="none">

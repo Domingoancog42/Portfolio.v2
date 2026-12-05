@@ -1771,6 +1771,7 @@ a.home-social-icon:hover {
 }
 
 body {
+  --site-header-height: 110px;
   background: #070a16;
   isolation: isolate;
 }
@@ -1798,7 +1799,7 @@ body::before {
   z-index: 50;
   display: flex;
   align-items: center;
-  height: 110px;
+  height: var(--site-header-height);
   border: 0;
   background: transparent;
 }
@@ -1828,12 +1829,10 @@ html {
   font-size: 21px;
   letter-spacing: -0.8px;
 }
-.brand-dot {
-  display: block;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #f7f4e8;
+.brand-logo {
+  flex: none;
+  width: 28px;
+  height: 28px;
 }
 .brand-period {
   color: #9185ff;
@@ -2124,20 +2123,20 @@ html {
   }
 }
 @media (max-width: 620px) {
+  body {
+    --site-header-height: 84px;
+  }
   .container,
   .header-inner {
     width: calc(100% - 40px);
-  }
-  .site-header {
-    height: 84px;
   }
   .brand {
     font-size: 19px;
     gap: 15px;
   }
-  .brand-dot {
-    width: 14px;
-    height: 14px;
+  .brand-logo {
+    width: 24px;
+    height: 24px;
   }
   .menu-toggle {
     height: 42px;

@@ -23,10 +23,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <RocketEntrance />
         <ShootingStars />
         <ScrollbarAnimation />
-        {children}
+        <RocketEntrance>{children}</RocketEntrance>
       </body>
     </html>
   );

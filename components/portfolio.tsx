@@ -10,7 +10,9 @@ import Skills from "@/components/skills";
 import Certificates from "@/components/certificates";
 import JourneyGallery from "@/components/journey-gallery";
 import SpecialtyFlicker from "@/components/specialty-flicker";
-import { useEffect, useId, useRef, useState, type SVGProps } from "react";
+import PortfolioHeroBackground from "@/components/portfolio-hero-background";
+import { RocketEntranceFinished } from "@/components/rocket-entrance";
+import { useContext, useEffect, useId, useRef, useState, type SVGProps } from "react";
 import { profile, projects, type Project } from "@/lib/portfolio";
 
 const BadgeScene = dynamic(() => import("@/components/badge-scene"), {
@@ -386,69 +388,69 @@ function ProjectDialog({
 }
 
 export default function Portfolio() {
+  const launchFinished = useContext(RocketEntranceFinished);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   return (
     <>
+      {launchFinished && <PortfolioHeroBackground />}
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
       <SiteHeader />
       <main id="main-content">
-        <section
-          id="home"
-          className="hero container"
-          aria-labelledby="hero-heading"
-        >
-          <div className="hero-copy">
-            <p className="hero-intro">WELCOME TO MY PORTFOLIO</p>
-            <h1 id="hero-heading">
-              Hi, I&apos;m{" "}
-              <span className="hero-name">
-                Domingo
-                <br />
-                Ancog
-              </span>
-            </h1>
-            <SpecialtyFlicker />
-            <p className="hero-description">
-              A developer with a curious mind and an eye for detail. I enjoy
-              bringing ideas to life through web development, thoughtful
-              interfaces, and interactive 3D experiences.
-            </p>
-            <div className="hero-actions">
-              <a href="#projects" className="button button-primary">
-                <Arrow diagonal /> View Projects
-              </a>
-              <a href="#contact" className="button button-secondary">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3 6 9 7 9-7" />
-                </svg>{" "}
-                Contact Me
-              </a>
-              <HomeSocials />
+        <section id="home" className="relative" aria-labelledby="hero-heading">
+          <div className="hero container">
+            <div className="hero-copy">
+              <p className="hero-intro">WELCOME TO MY PORTFOLIO</p>
+              <h1 id="hero-heading">
+                Hi, I&apos;m{" "}
+                <span className="hero-name">
+                  Domingo
+                  <br />
+                  Ancog
+                </span>
+              </h1>
+              <SpecialtyFlicker />
+              <p className="hero-description">
+                A developer with a curious mind and an eye for detail. I enjoy
+                bringing ideas to life through web development, thoughtful
+                interfaces, and interactive 3D experiences.
+              </p>
+              <div className="hero-actions">
+                <a href="#projects" className="button button-primary">
+                  <Arrow diagonal /> View Projects
+                </a>
+                <a href="#contact" className="button button-secondary">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    aria-hidden="true"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 6 9 7 9-7" />
+                  </svg>{" "}
+                  Contact Me
+                </a>
+                <HomeSocials />
+              </div>
             </div>
-          </div>
-          <div className="hero-art">
-            <div className="badge-canvas">
-              <BadgeScene />
+            <div className="hero-art">
+              <div className="badge-canvas">
+                {launchFinished && <BadgeScene />}
+              </div>
             </div>
+            <a
+              href="#about"
+              className="scroll-cue"
+              aria-label="Scroll to About me"
+            >
+              <span>↓</span>
+            </a>
           </div>
-          <a
-            href="#about"
-            className="scroll-cue"
-            aria-label="Scroll to About me"
-          >
-            <span>↓</span>
-          </a>
         </section>
         <AboutMe />
         <section
