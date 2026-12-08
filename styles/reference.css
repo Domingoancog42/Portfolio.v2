@@ -1869,6 +1869,12 @@ html {
   padding-bottom: 95px;
   gap: 30px;
 }
+.galaxy-container.portfolio-galaxy {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
 .portfolio-black-hole-backdrop {
   position: absolute;
   inset: 0;
