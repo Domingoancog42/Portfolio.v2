@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FlickerHeading } from "@/components/letter-flicker";
 import { certificates } from "@/lib/certificates";
 
 function AwardIcon() {
@@ -29,7 +30,7 @@ export default function Certificates() {
     >
       <header className="certificates-heading">
         <p>PROOF OF LEARNING</p>
-        <h2 id="certificates-heading">Certificates</h2>
+        <FlickerHeading id="certificates-heading" text="Certificates" />
         <span>
           A collection of certifications and milestones along my learning
           journey.

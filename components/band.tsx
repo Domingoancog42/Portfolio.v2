@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, extend } from "@react-three/fiber";
-import { useGLTF, useTexture, Text } from "@react-three/drei";
+import { useGLTF, useTexture } from "@react-three/drei";
 import {
   BallCollider,
   CuboidCollider,
@@ -28,6 +28,14 @@ const segmentProps = {
   angularDamping: 2,
   linearDamping: 2,
 } as const;
+
+const badgeFinePrint = [
+  { label: "ROLE", value: "Certified Vibe Coder", y: 200 },
+  { label: "TECH STACK", value: "CODEX, CLAUDE, GEMINI", y: 302 },
+  { label: "CODING SPEED", value: "10,000 lines/min", note: "(0% of them read)", y: 404 },
+  { label: "DEBUGGING STRATEGY", value: `"It didn't work, fix it"`, note: "(x14)", y: 544 },
+  { label: "WEAKNESS", value: "Token rate limits.", y: 684 },
+] as const;
 
 export default function Band({ maxSpeed = 50, minSpeed = 10 }) {
   const band = useRef<THREE.Mesh<MeshLineGeometry, MeshLineMaterial>>(null);
@@ -96,10 +104,37 @@ export default function Band({ maxSpeed = 50, minSpeed = 10 }) {
     context.fillStyle = "white";
     context.fillText("Developer", frontWidth / 2, frontHeight * 0.16);
 
-    // Replace the branding on the back as well when the card rotates.
-    context.fillRect(frontWidth, 0, frontWidth, frontHeight);
-    context.fillStyle = "#202020";
-    context.fillText("Developer", frontWidth * 1.5, frontHeight / 2);
+    // Draw in card-relative coordinates on the back half of the atlas.
+    context.save();
+    context.setTransform(frontWidth / 540, 0, 0, frontHeight / 815, frontWidth, 0);
+    context.fillStyle = "#ffffff";
+    context.fillRect(0, 0, 540, 815);
+    context.textAlign = "left";
+    context.textBaseline = "alphabetic";
+    context.fillStyle = "#30215d";
+    context.font = "700 25px Arial, sans-serif";
+    context.fillText("BADGE FINE PRINT", 34, 62);
+    context.fillStyle = "#11111a";
+    context.font = "800 62px Arial, sans-serif";
+    context.fillText("Vibe Coder ID", 34, 126);
+    context.fillStyle = "#7460be";
+    context.fillRect(34, 149, 472, 4);
+
+    badgeFinePrint.forEach((field) => {
+      context.fillStyle = "#30215d";
+      context.font = "700 26px Arial, sans-serif";
+      context.fillText(field.label, 34, field.y);
+      context.fillStyle = "#11111a";
+      context.font = "700 36px Arial, sans-serif";
+      context.fillText(field.value, 34, field.y + 43, 472);
+
+      if ("note" in field) {
+        context.fillStyle = "#30215d";
+        context.font = "italic 29px Arial, sans-serif";
+        context.fillText(field.note, 34, field.y + 79);
+      }
+    });
+    context.restore();
 
     const result = new THREE.CanvasTexture(canvas);
     result.flipY = baseTexture.flipY;
@@ -245,18 +280,6 @@ export default function Band({ maxSpeed = 50, minSpeed = 10 }) {
                 metalness={0.5}
               />
             </mesh>
-            <Text
-              position={[-0.3, 0.1, 0.01]}
-              fontSize={0.06}
-              color="white"
-              outlineWidth={0.003}
-              outlineColor="#151515"
-              anchorX="left"
-              anchorY="bottom"
-              font="/assets/fonts/inter.ttf"
-            >
-              Domingo Ancog
-            </Text>
             <mesh
               // @ts-expect-error geometry/map are not declared?
               geometry={nodes.clip.geometry}

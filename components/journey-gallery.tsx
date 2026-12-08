@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import Image from "next/image";
+import { FlickerHeading } from "@/components/letter-flicker";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { flushSync } from "react-dom";
 import { journeyMoments } from "@/lib/gallery";
@@ -163,7 +164,7 @@ export default function JourneyGallery() {
     >
       <header className="journey-heading">
         <p>MY JOURNEY</p>
-        <h2 id="journey-heading">Moments along the way.</h2>
+        <FlickerHeading id="journey-heading" text="Moments along the way." />
         <span>
           A glimpse of the learning, projects, and milestones that shape my
           journey.

@@ -1,3 +1,5 @@
+import { FlickerHeading } from "@/components/letter-flicker";
+
 const iconPaths = {
   code: <path d="m8 7-5 5 5 5m8-10 5 5-5 5" />,
   phone: (
@@ -79,7 +81,7 @@ export default function AboutMe() {
     >
       <header className="about-heading-block">
         <p className="about-eyebrow">GET TO KNOW ME</p>
-        <h2 id="about-heading">About Me</h2>
+        <FlickerHeading id="about-heading" text="About Me" />
         <p className="about-subtitle">
           A little about my background, curiosity, and love for technology.
         </p>

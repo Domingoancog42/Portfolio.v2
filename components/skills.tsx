@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
-import BorderStar from "@/components/border-star";
+import Image from "next/image";
+import type { CSSProperties } from "react";
+import { FlickerHeading } from "@/components/letter-flicker";
+import OrbitImages from "@/components/ui/orbit-images";
 
 const tools = [
   {
@@ -54,13 +56,6 @@ const tools = [
     icon: "text",
   },
   {
-    name: "Flutter",
-    category: "Mobile Dev",
-    mark: "",
-    color: "#0786bc",
-    icon: "flutter",
-  },
-  {
     name: "Dart",
     category: "Mobile Dev",
     mark: "D",
@@ -85,7 +80,7 @@ const tools = [
     name: "GitHub",
     category: "Dev Tools",
     mark: "",
-    color: "#191919",
+    color: "#f1edff",
     icon: "github",
   },
   {
@@ -106,14 +101,14 @@ const tools = [
     name: "OpenAI Codex",
     category: "AI Tools",
     mark: "",
-    color: "#5935b4",
+    color: "#a78bfa",
     icon: "spark",
   },
   {
     name: "Cursor",
     category: "AI Tools",
     mark: "",
-    color: "#151515",
+    color: "#d1baff",
     icon: "cube",
   },
   {
@@ -124,17 +119,17 @@ const tools = [
     icon: "spark",
   },
   {
-    name: "Antigravity",
-    category: "AI Tools",
-    mark: "A",
-    color: "#fa4054",
-    icon: "circle",
+    name: "Laravel",
+    category: "Backend",
+    mark: "",
+    color: "#f0513f",
+    icon: "laravel",
   },
   {
     name: "GitHub Copilot",
     category: "AI Tools",
     mark: "",
-    color: "#151515",
+    color: "#c0cdff",
     icon: "robot",
   },
 ];
@@ -153,6 +148,8 @@ function ToolIcon({ tool }: { tool: (typeof tools)[number] }) {
   };
   let drawing;
   switch (tool.icon) {
+    case "laravel":
+      return <Image src="/assets/images/laravel.svg" alt="" width={30} height={30} />;
     case "shield":
       drawing = (
         <>
@@ -198,23 +195,6 @@ function ToolIcon({ tool }: { tool: (typeof tools)[number] }) {
           fill="currentColor"
           stroke="none"
         />
-      );
-      break;
-    case "flutter":
-      drawing = (
-        <>
-          <path
-            d="M19 2h10L10 21l-5-5L19 2Zm0 14h10L19 26l-5-5 5-5Z"
-            fill="currentColor"
-            stroke="none"
-          />
-          <path
-            d="m19 26 5 5H14l-5-5 5-5 5 5Z"
-            fill="currentColor"
-            opacity=".7"
-            stroke="none"
-          />
-        </>
       );
       break;
     case "code":
@@ -295,7 +275,8 @@ function ToolIcon({ tool }: { tool: (typeof tools)[number] }) {
       return (
         <span
           className={`tool-mark tool-mark-${tool.icon}`}
-          style={{ color: tool.color }}
+          data-mark={tool.mark}
+          style={{ "--tool-mark-color": tool.color } as CSSProperties}
           aria-hidden="true"
         >
           {tool.mark}
@@ -309,32 +290,17 @@ function ToolIcon({ tool }: { tool: (typeof tools)[number] }) {
   );
 }
 
-function ToolCard({
-  tool,
-  index = 0,
-}: {
-  tool: (typeof tools)[number];
-  index?: number;
-}) {
-  return (
-    <li
-      className="tool-card"
-      style={{ "--reveal-index": index } as CSSProperties}
-    >
-      <BorderStar />
-      <span className="tool-card-icon">
-        <ToolIcon tool={tool} />
-      </span>
-      <div>
-        <h3>{tool.name}</h3>
-        <span className="tool-category">{tool.category}</span>
-      </div>
-    </li>
-  );
-}
+const orbitTools = tools.map((tool) => ({
+  alt: tool.name,
+  content: (
+    <span className="tool-orbit-item">
+      <span className="tool-orbit-icon"><ToolIcon tool={tool} /></span>
+      <span className="tool-orbit-name" aria-hidden="true">{tool.name}</span>
+    </span>
+  ),
+}));
 
 export default function Skills() {
-  const [expanded, setExpanded] = useState(false);
   return (
     <section
       id="skills"
@@ -342,41 +308,28 @@ export default function Skills() {
       aria-labelledby="skills-heading"
     >
       <header className="tool-heading">
-        <p>TOOLS</p>
-        <h2 id="skills-heading">Tools I work with.</h2>
+        <p>SKILLS</p>
+        <FlickerHeading id="skills-heading" text="Technical Skills" accentWord="Skills" />
       </header>
-      <ul className="tool-card-grid">
-        {tools.slice(0, 12).map((tool) => (
-          <ToolCard key={tool.name} tool={tool} />
-        ))}
-      </ul>
-      <div
-        id="tool-card-list"
-        className={`tool-extra${expanded ? " is-expanded" : ""}`}
-        inert={!expanded}
-        aria-hidden={!expanded}
-      >
-        <div className="tool-extra-clip">
-          <ul className="tool-card-grid tool-extra-list">
-            {tools.slice(12).map((tool, index) => (
-              <ToolCard key={tool.name} tool={tool} index={index} />
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="tool-toggle-row">
-        <button
-          type="button"
-          className="tool-toggle"
-          aria-expanded={expanded}
-          aria-controls="tool-card-list"
-          onClick={() => setExpanded((value) => !value)}
-        >
-          <span aria-hidden="true">◇</span>
-          {expanded ? "Show less" : "Show more"}
-          <span aria-hidden="true">◇</span>
-        </button>
-      </div>
+      <OrbitImages
+        className="tool-orbit"
+        images={orbitTools}
+        shape="ellipse"
+        radiusX={480}
+        radiusY={220}
+        rotation={-8}
+        duration={44}
+        itemSize={86}
+        itemRadius={18}
+        depth={0.25}
+        scaleWithDepth={false}
+        hoverScale={1}
+        showPath
+        pathColor="#9f8dff75"
+        pathWidth={1.5}
+        shadow={0}
+        centerContent={<strong className="tool-orbit-label">Tech <span className="name-gradient">Stack</span></strong>}
+      />
     </section>
   );
 }

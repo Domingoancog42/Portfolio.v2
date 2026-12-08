@@ -10,6 +10,7 @@ import Skills from "@/components/skills";
 import Certificates from "@/components/certificates";
 import JourneyGallery from "@/components/journey-gallery";
 import SpecialtyFlicker from "@/components/specialty-flicker";
+import { FlickerHeading } from "@/components/letter-flicker";
 import PortfolioHeroBackground from "@/components/portfolio-hero-background";
 import { RocketEntranceFinished } from "@/components/rocket-entrance";
 import { useContext, useEffect, useId, useRef, useState, type SVGProps } from "react";
@@ -461,7 +462,7 @@ export default function Portfolio() {
           <div className="container">
             <header className="projects-heading-block">
               <p className="projects-eyebrow">SELECTED WORK</p>
-              <h2 id="projects-heading">Projects</h2>
+              <FlickerHeading id="projects-heading" text="Projects" />
               <p className="projects-subtitle">
                 A selection of web experiences and interface concepts,
                 <br className="desktop-break" /> built with code, curiosity, and
@@ -523,7 +524,7 @@ export default function Portfolio() {
         >
           <div className="container">
             <header className="contact-heading-block">
-              <h2 id="contact-heading">Contact Me</h2>
+              <FlickerHeading id="contact-heading" text="Contact Me" />
             </header>
             <div className="contact-grid">
               <ContactIntro />

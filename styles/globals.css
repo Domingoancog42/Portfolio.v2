@@ -589,9 +589,6 @@ h2 {
   color: #818875;
   margin-top: 5px;
 }
-.projects-section {
-  background: #191a16;
-}
 .section-heading-row {
   display: flex;
   justify-content: space-between;
@@ -1172,7 +1169,6 @@ h2 {
   background: #20241a;
 }
 .contact-section {
-  background: #20241b;
   border-block: 1px solid #38422d;
 }
 .contact-section .section-kicker {
@@ -1502,13 +1498,6 @@ h2 {
   width: 230px;
   height: 230px;
   object-fit: contain;
-}
-.fallback-card > strong {
-  position: absolute;
-  bottom: 30px;
-  left: 21px;
-  font-size: 17px;
-  font-weight: 500;
 }
 .fallback-card > small {
   position: absolute;

@@ -86,6 +86,24 @@ export default function SiteHeader() {
                 aria-current={active ? "location" : undefined}
                 onClick={() => setMenuOpen(false)}
               >
+                <span className="nav-cosmos" aria-hidden="true">
+                  <svg className="nav-constellation" viewBox="0 0 100 60" preserveAspectRatio="none">
+                    <path d="M 3 18 L 12 5 L 29 8 M 72 51 L 88 55 L 97 42" />
+                    <circle cx="3" cy="18" r="0.8" />
+                    <circle cx="12" cy="5" r="1.2" />
+                    <circle cx="29" cy="8" r="0.8" />
+                    <circle cx="72" cy="51" r="0.8" />
+                    <circle cx="88" cy="55" r="1.2" />
+                    <circle cx="97" cy="42" r="0.8" />
+                  </svg>
+                  <span className="nav-comet">
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                </span>
                 {section.charAt(0).toUpperCase() + section.slice(1)}
               </Link>
             );

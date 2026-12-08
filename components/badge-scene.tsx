@@ -31,7 +31,6 @@ export function BadgeFallback() {
           width={260}
           height={260}
         />
-        <strong>Domingo Ancog</strong>
         <small>BUILDING WITH CURIOSITY.</small>
       </div>
     </div>

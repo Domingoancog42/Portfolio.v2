@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { FlickerLetters } from "@/components/letter-flicker";
 
 const roles = ["UI/UX Designer", "Web Developer", "Game Developer"];
 
@@ -53,15 +54,7 @@ export default function SpecialtyFlicker() {
         <span className="specialty-prefix">Specialized in </span>
         <span className="specialty-word">
           <span key={reducedMotion ? 0 : roleIndex} className="specialty-letters">
-            {roles[reducedMotion ? 0 : roleIndex].split("").map((letter, index) => (
-              <span
-                key={index}
-                className="specialty-letter"
-                style={{ "--flicker-delay": `${(index * 73) % 280}ms` } as CSSProperties}
-              >
-                {letter}
-              </span>
-            ))}
+            <FlickerLetters text={roles[reducedMotion ? 0 : roleIndex]} />
           </span>
         </span>
       </span>
