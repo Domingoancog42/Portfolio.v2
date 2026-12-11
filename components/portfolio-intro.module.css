@@ -26,6 +26,10 @@ body:has(.stage) {
   opacity: 0.95;
 }
 
+.stage[data-phase="warp"] {
+  background: #020409;
+}
+
 .words {
   display: grid;
   place-items: center;
@@ -34,7 +38,7 @@ body:has(.stage) {
   letter-spacing: 0.04em;
   line-height: 1.2;
   white-space: nowrap;
-  animation: exit 550ms ease 3850ms both;
+  animation: exit 550ms ease 5800ms both;
 }
 
 .words > span {
@@ -42,33 +46,36 @@ body:has(.stage) {
 }
 
 .name {
+  letter-spacing: 0.1em;
   text-shadow: 0 0 24px #83bbff90;
-  animation: exit 550ms ease 2050ms both;
+  animation: name-out 600ms ease-in-out 2920ms both;
 }
 
 .name > span {
   display: inline-block;
-  animation: letter-in 650ms cubic-bezier(.2, .8, .2, 1) both;
+  animation: letter-in 550ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
 .title {
   position: relative;
+  font-size: 1.1em;
+  letter-spacing: 0.065em;
   text-transform: uppercase;
   color: transparent;
-  background: linear-gradient(90deg, #83dfff, #fff 52%, #dba6ff);
+  background: linear-gradient(90deg, #3bd5ff, #dceeff 48%, #b991ff);
   background-clip: text;
-  filter: drop-shadow(0 0 16px #83bbff60);
-  animation: title-in 850ms cubic-bezier(.2, .8, .2, 1) 2350ms both;
+  filter: blur(0) drop-shadow(0 0 16px #559dff70);
+  animation: title-in 820ms cubic-bezier(.2, .8, .2, 1) 3520ms both;
 }
 
 .title::after {
   content: "";
   position: absolute;
-  inset: auto 10% -0.22em;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #a5e1ff, transparent);
-  box-shadow: 0 0 12px #83dfff80;
-  animation: line-in 650ms ease 2800ms both;
+  inset: auto 26% -0.64em;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #449cff75, transparent);
+  filter: drop-shadow(0 0 6px #058aff);
+  animation: line-in 650ms ease 4320ms both;
 }
 
 .warp {
@@ -81,15 +88,24 @@ body:has(.stage) {
 @keyframes letter-in {
   from {
     opacity: 0;
-    filter: blur(8px);
-    transform: translateY(0.45em) scale(0.7);
+    filter: blur(0.12em);
+    transform: translateY(0.52em) scale(0.55);
+  }
+}
+
+@keyframes name-out {
+  to {
+    opacity: 0;
+    filter: blur(0.15em);
+    transform: scale(1.42);
   }
 }
 
 @keyframes title-in {
   from {
     opacity: 0;
-    transform: scale(0.93);
+    filter: blur(0.12em) drop-shadow(0 0 16px #559dff70);
+    letter-spacing: min(0.72em, 5vw);
   }
 }
 
