@@ -15,10 +15,9 @@ body:has(.stage) {
     radial-gradient(ellipse at 67% 59%, #16567266, transparent 43%),
     radial-gradient(ellipse at bottom, #171831, #050610 75%);
   color: #eef5ff;
-  animation: exit 550ms ease 3850ms both;
 }
 
-.stage::before {
+.stage[data-phase="title"]::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -35,6 +34,7 @@ body:has(.stage) {
   letter-spacing: 0.04em;
   line-height: 1.2;
   white-space: nowrap;
+  animation: exit 550ms ease 3850ms both;
 }
 
 .words > span {
@@ -69,6 +69,13 @@ body:has(.stage) {
   background: linear-gradient(90deg, transparent, #a5e1ff, transparent);
   box-shadow: 0 0 12px #83dfff80;
   animation: line-in 650ms ease 2800ms both;
+}
+
+.warp {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 @keyframes letter-in {
