@@ -12,8 +12,7 @@ import JourneyGallery from "@/components/journey-gallery";
 import SpecialtyFlicker from "@/components/specialty-flicker";
 import { FlickerHeading } from "@/components/letter-flicker";
 import PortfolioHeroBackground from "@/components/portfolio-hero-background";
-import { RocketEntranceFinished } from "@/components/rocket-entrance";
-import { useContext, useEffect, useId, useRef, useState, type SVGProps } from "react";
+import { useEffect, useId, useRef, useState, type SVGProps } from "react";
 import { profile, projects, type Project } from "@/lib/portfolio";
 
 const BadgeScene = dynamic(() => import("@/components/badge-scene"), {
@@ -389,11 +388,10 @@ function ProjectDialog({
 }
 
 export default function Portfolio() {
-  const launchFinished = useContext(RocketEntranceFinished);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   return (
     <>
-      {launchFinished && <PortfolioHeroBackground />}
+      <PortfolioHeroBackground />
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
@@ -441,7 +439,7 @@ export default function Portfolio() {
             </div>
             <div className="hero-art">
               <div className="badge-canvas">
-                {launchFinished && <BadgeScene />}
+                <BadgeScene />
               </div>
             </div>
             <a

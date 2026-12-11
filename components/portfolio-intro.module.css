@@ -1,0 +1,108 @@
+body:has(.stage) {
+  overflow: hidden;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 35% 44%, #45226770, transparent 46%),
+    radial-gradient(ellipse at 67% 59%, #16567266, transparent 43%),
+    radial-gradient(ellipse at bottom, #171831, #050610 75%);
+  color: #eef5ff;
+  animation: exit 550ms ease 3850ms both;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/stars.svg") center / 720px auto repeat;
+  opacity: 0.95;
+}
+
+.words {
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.5rem, 7vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.words > span {
+  grid-area: 1 / 1;
+}
+
+.name {
+  text-shadow: 0 0 24px #83bbff90;
+  animation: exit 550ms ease 2050ms both;
+}
+
+.name > span {
+  display: inline-block;
+  animation: letter-in 650ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.title {
+  position: relative;
+  text-transform: uppercase;
+  color: transparent;
+  background: linear-gradient(90deg, #83dfff, #fff 52%, #dba6ff);
+  background-clip: text;
+  filter: drop-shadow(0 0 16px #83bbff60);
+  animation: title-in 850ms cubic-bezier(.2, .8, .2, 1) 2350ms both;
+}
+
+.title::after {
+  content: "";
+  position: absolute;
+  inset: auto 10% -0.22em;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a5e1ff, transparent);
+  box-shadow: 0 0 12px #83dfff80;
+  animation: line-in 650ms ease 2800ms both;
+}
+
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(0.45em) scale(0.7);
+  }
+}
+
+@keyframes title-in {
+  from {
+    opacity: 0;
+    transform: scale(0.93);
+  }
+}
+
+@keyframes line-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+
+@keyframes exit {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  body:has(.stage) {
+    overflow: revert-layer;
+  }
+
+  .stage {
+    display: none;
+  }
+}

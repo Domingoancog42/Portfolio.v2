@@ -1,5 +1,11 @@
 import Portfolio from "@/components/portfolio";
+import PortfolioIntro from "@/components/portfolio-intro";
 
 export default function Home() {
-  return <Portfolio />;
+  return (
+    <>
+      <PortfolioIntro />
+      <Portfolio />
+    </>
+  );
 }
